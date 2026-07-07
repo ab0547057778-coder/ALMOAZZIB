@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#04263b" />
+<title>المعزب | ALMOAZZIB</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Main game canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-box hud-left">
+        <span class="hud-label">المسافة</span>
+        <span id="distanceValue" class="hud-value">0 m</span>
+      </div>
+      <div class="hud-box hud-right">
+        <span class="hud-label">الأفضل</span>
+        <span id="bestValue" class="hud-value">0 m</span>
+      </div>
+    </div>
+
+    <!-- Touch control hint overlay (fades out) -->
+    <div id="touchHint" class="hidden">
+      <div class="hint-side hint-left">◀ يسار</div>
+      <div class="hint-side hint-right">يمين ▶</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen">
+      <canvas id="startBgCanvas"></canvas>
+      <div class="screen-overlay"></div>
+      <div class="screen-content">
+        <h1 class="game-title">المعزب</h1>
+        <div class="game-subtitle-en">ALMOAZZIB</div>
+        <p class="game-subtitle">اهرب من الصخور وحقق أطول مسافة</p>
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">▶</span>
+          <span>ابدأ الرحلة</span>
+        </button>
+        <div class="best-preview">
+          أفضل مسافة: <span id="startBestValue">0 m</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen hidden">
+      <div class="screen-overlay dark"></div>
+      <div class="game-over-card">
+        <h2 class="over-title">انتهت الرحلة</h2>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">المسافة</span>
+            <span id="finalDistance" class="stat-value">0 m</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">الأفضل</span>
+            <span id="finalBest" class="stat-value">0 m</span>
+          </div>
+        </div>
+
+        <div id="newRecordBadge" class="new-record hidden">🏆 رقم قياسي جديد!</div>
+
+        <button id="restartBtn" class="btn btn-primary">
+          <span class="btn-icon">↻</span>
+          <span>حاول مرة أخرى</span>
+        </button>
+
+        <div class="whatsapp-section">
+          <p class="whatsapp-question">هل ودك تجرب رحلة بحرية؟</p>
+          <a id="whatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <span class="wa-icon">
+              <svg viewBox="0 0 32 32" width="22" height="22"><path fill="currentColor" d="M16 3C9.373 3 4 8.373 4 15c0 2.34.678 4.523 1.85 6.362L4 29l7.86-1.796A11.93 11.93 0 0 0 16 27c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 21.8a9.77 9.77 0 0 1-4.98-1.36l-.357-.213-4.665 1.066 1.098-4.54-.234-.372A9.77 9.77 0 0 1 5.2 15c0-5.964 4.836-10.8 10.8-10.8S26.8 9.036 26.8 15 21.964 24.8 16 24.8zm5.53-8.106c-.303-.152-1.794-.885-2.072-.986-.278-.101-.48-.152-.682.152-.202.303-.783.985-.96 1.187-.177.202-.354.228-.657.076-.303-.152-1.278-.471-2.434-1.503-.9-.803-1.508-1.794-1.685-2.097-.177-.303-.019-.467.133-.618.136-.136.303-.354.455-.531.152-.177.202-.303.303-.505.101-.202.05-.379-.025-.531-.076-.152-.682-1.645-.934-2.253-.246-.591-.497-.511-.682-.52-.177-.008-.379-.01-.581-.01-.202 0-.531.076-.809.379-.278.303-1.06 1.036-1.06 2.528 0 1.492 1.086 2.934 1.237 3.137.152.202 2.138 3.264 5.182 4.577.724.313 1.288.5 1.729.64.726.231 1.387.198 1.909.12.582-.087 1.794-.734 2.047-1.443.253-.71.253-1.318.177-1.443-.076-.126-.278-.202-.581-.354z"/></svg>
+            </span>
+            <span>احجز رحلتك عبر واتساب</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fade transition overlay -->
+    <div id="fadeOverlay"></div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
